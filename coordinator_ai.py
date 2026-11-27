@@ -20,6 +20,7 @@ from enum import Enum
 from typing import Optional
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
 
 from ai_brain import AIBrain, GameAnalysis, LLMAdvisor, Strategy, ThreatLevel
 from config import (
@@ -405,6 +406,12 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Mini Empires AI Coordinator", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/status")
