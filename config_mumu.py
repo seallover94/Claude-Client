@@ -20,8 +20,8 @@ WS_URI = "ws://192.168.1.100:8765/ws"  # Change to your host IP
 # Map role -> ADB device address
 MUMU_ADB_DEVICES = {
     "eco":   "127.0.0.1:7555",
-    "aggro": "127.0.0.1:7557",
-    "siege": "127.0.0.1:7559",
+    "aggro": "emulator-5556",
+    "siege": "emulator-5558",
 }
 
 # ── Emulator resolution ─────────────────────────────────────────────
